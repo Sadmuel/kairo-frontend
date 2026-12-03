@@ -13,6 +13,7 @@ import type { TimeBlock, CreateTimeBlockDto, UpdateTimeBlockDto, CreateTimeBlock
 interface TimeBlockModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  selectedDate?: string;
   dayId?: string | null;
   ensureDayId?: () => Promise<string>;
   timeBlock?: TimeBlock;
@@ -21,6 +22,7 @@ interface TimeBlockModalProps {
 export function TimeBlockModal({
   open,
   onOpenChange,
+  selectedDate,
   dayId,
   ensureDayId,
   timeBlock,
@@ -49,13 +51,9 @@ export function TimeBlockModal({
   };
 
   const handleCreateTemplate = async (data: CreateTimeBlockTemplateDto) => {
-    try {
-      await createTemplate.mutateAsync(data);
-      onOpenChange(false);
-      toast.success('Recurring time block created');
-    } catch {
-      toast.error('Failed to create recurring time block');
-    }
+    await createTemplate.mutateAsync(data);
+    onOpenChange(false);
+    toast.success('Recurring time block created');
   };
 
   const handleUpdate = async (data: UpdateTimeBlockDto) => {
@@ -74,7 +72,7 @@ export function TimeBlockModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto" aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>
             {isEdit ? 'Edit Time Block' : 'Create Time Block'}
@@ -92,6 +90,7 @@ export function TimeBlockModal({
         ) : (
           <TimeBlockForm
             mode="create"
+            selectedDate={selectedDate}
             dayId={dayId ?? ''}
             onSubmit={handleCreate}
             onSubmitTemplate={handleCreateTemplate}

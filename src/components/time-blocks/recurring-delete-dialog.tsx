@@ -37,7 +37,8 @@ export function RecurringDeleteDialog({
         <DialogHeader>
           <DialogTitle>Delete Recurring Time Block</DialogTitle>
           <DialogDescription>
-            &ldquo;{timeBlockName}&rdquo; is a recurring time block. What would you like to do?
+            Deleting this occurrence of &ldquo;{timeBlockName}&rdquo; removes its tasks.
+            Stopping the series removes incomplete occurrences scheduled from today (UTC) onward and their tasks.
           </DialogDescription>
           {error && (
             <p className="text-sm text-destructive mt-2">{error}</p>

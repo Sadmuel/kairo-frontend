@@ -149,7 +149,9 @@ export interface TimeBlockTemplate {
   endTime: string;
   color: string | null;
   daysOfWeek: number[];
+  todoTitles?: string[];
   isActive: boolean;
+  activeFrom?: string | null;
   activeUntil: string | null;
   userId: string;
   createdAt: string;
@@ -163,6 +165,8 @@ export interface CreateTimeBlockTemplateDto {
   endTime: string;
   color?: string;
   daysOfWeek: number[];
+  activeFrom?: string;
+  todoTitles?: string[];
   notes?: { content: string; order: number }[];
 }
 
@@ -172,6 +176,7 @@ export interface UpdateTimeBlockTemplateDto {
   endTime?: string;
   color?: string;
   daysOfWeek?: number[];
+  todoTitles?: string[];
 }
 
 export interface DeactivateTemplateDto {
