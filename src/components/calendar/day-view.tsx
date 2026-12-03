@@ -135,6 +135,7 @@ export function DayView() {
       <TimeBlockModal
         open={isModalOpen}
         onOpenChange={setIsModalOpen}
+        selectedDate={dateString}
         dayId={dayId}
         ensureDayId={ensureDayId}
       />
