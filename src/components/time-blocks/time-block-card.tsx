@@ -17,6 +17,7 @@ import { useDeactivateTemplate } from '@/hooks/use-time-block-templates';
 import { TimeBlockModal } from './time-block-modal';
 import { DuplicateTimeBlockModal } from './duplicate-time-block-modal';
 import { RecurringDeleteDialog } from './recurring-delete-dialog';
+import { RecurringTasksDialog } from './recurring-tasks-dialog';
 import { NoteSection } from '@/components/notes/note-section';
 import { TodoSection } from '@/components/todos/todo-section';
 import type { TimeBlock } from '@/types/calendar';
@@ -260,6 +261,9 @@ export function TimeBlockCard({ timeBlock, dayId }: TimeBlockCardProps) {
                   timeBlockId={timeBlock.id}
                   todos={timeBlock.todos || []}
                 />
+                {timeBlock.templateId && (
+                  <RecurringTasksDialog templateId={timeBlock.templateId} blockName={timeBlock.name} />
+                )}
                 <NoteSection timeBlockId={timeBlock.id} notes={timeBlock.notes} />
               </div>
             </CollapsibleContent>

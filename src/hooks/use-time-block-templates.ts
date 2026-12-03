@@ -21,6 +21,14 @@ export function useTemplates() {
   });
 }
 
+export function useTemplate(id: string) {
+  return useQuery({
+    queryKey: templateKeys.detail(id),
+    queryFn: () => timeBlockTemplatesService.getById(id),
+    refetchOnMount: 'always',
+  });
+}
+
 export function useCreateTemplate() {
   const queryClient = useQueryClient();
 
@@ -42,7 +50,8 @@ export function useUpdateTemplate() {
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: UpdateTimeBlockTemplateDto }) =>
       timeBlockTemplatesService.update(id, data),
-    onSuccess: () => {
+    onSuccess: (template) => {
+      queryClient.setQueryData(templateKeys.detail(template.id), template);
       queryClient.invalidateQueries({ queryKey: templateKeys.all });
       queryClient.invalidateQueries({ queryKey: daysKeys.all });
       queryClient.invalidateQueries({ queryKey: statsKeys.all });
